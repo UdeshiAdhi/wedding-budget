@@ -11,7 +11,6 @@
   html { font-size: 16px; }
   body { background: #f4f6f9; color: #333; padding: 0; padding-bottom: 20px; }
 
-  /* ---- STICKY HEADER ---- */
   .topbar {
     position: sticky; top: 0; z-index: 500;
     background: linear-gradient(135deg, #b23a6b, #8e2d54);
@@ -31,18 +30,14 @@
 
   .container { max-width: 1100px; margin: 0 auto; padding: 12px; }
 
-  /* ---- LOGIN ---- */
   .login-box { max-width: 400px; margin: 40px auto; }
   .login-box h1 { color: #b23a6b; text-align: center; font-size: 26px; margin-bottom: 8px; }
   .login-box .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 20px; }
 
-  /* ---- CARDS ---- */
   .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
 
-  /* ---- FORMS ---- */
   input, select, textarea, button {
-    font-size: 16px; /* prevents iOS zoom on focus */
-    padding: 12px 14px; border: 1px solid #ddd; border-radius: 10px; width: 100%;
+    font-size: 16px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 10px; width: 100%;
     background: #fff; color: #333; -webkit-appearance: none;
   }
   input:focus, select:focus, textarea:focus { outline: 2px solid #b23a6b33; border-color: #b23a6b; }
@@ -56,7 +51,19 @@
   .row { display: flex; gap: 10px; flex-wrap: wrap; }
   .row > * { flex: 1; min-width: 120px; }
 
-  /* ---- SUMMARY GRID (2 cols mobile) ---- */
+  /* TABS */
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    background: #fff; padding: 6px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .tab {
+    flex: 1; padding: 10px 8px; text-align: center; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer; color: #666; background: transparent;
+    border: none; min-height: 42px; transition: .2s;
+  }
+  .tab.active { background: #b23a6b; color: #fff; }
+  .tab:active { transform: scale(.97); }
+
   .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .summary-box {
     background: #fff; padding: 14px 10px; border-radius: 12px; text-align: center;
@@ -66,10 +73,14 @@
   .summary-box .value { font-size: 17px; font-weight: 700; color: #b23a6b; margin-top: 4px; word-break: break-word; }
   .summary-box.green { border-color: #28a745; } .summary-box.green .value { color: #28a745; }
   .summary-box.red { border-color: #dc3545; } .summary-box.red .value { color: #dc3545; }
+  .summary-box.blue { border-color: #0066cc; } .summary-box.blue .value { color: #0066cc; }
   .summary-box.big { grid-column: 1 / -1; background: linear-gradient(135deg, #fff5f8, #fff); border-left-color: #b23a6b; }
   .summary-box.big .value { font-size: 22px; }
+  .summary-box.big.profit { background: linear-gradient(135deg, #f2faf4, #fff); border-left-color: #28a745; }
+  .summary-box.big.profit .value { color: #28a745; }
+  .summary-box.big.loss { background: linear-gradient(135deg, #fdf3f3, #fff); border-left-color: #dc3545; }
+  .summary-box.big.loss .value { color: #dc3545; }
 
-  /* ---- WEDDING NOTE ---- */
   .wedding-note {
     background: #fff8e1; border-left: 4px solid #ffc107;
     padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 13px;
@@ -77,7 +88,6 @@
   .wedding-note b { color: #b23a6b; display: block; margin-bottom: 4px; font-size: 13px; }
   .wedding-note .note-text { display: block; margin-bottom: 8px; line-height: 1.4; }
 
-  /* ---- ITEM CARD ---- */
   .item {
     border-left: 4px solid #b23a6b; padding: 14px; margin-bottom: 14px;
     background: #fafafa; border-radius: 12px;
@@ -97,7 +107,6 @@
   .progress { height: 8px; background: #e9ecef; border-radius: 5px; overflow: hidden; margin: 8px 0; }
   .progress-bar { height: 100%; background: linear-gradient(90deg, #28a745, #20c997); transition: .3s; }
 
-  /* ---- INSTALLMENTS ---- */
   .installment {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     padding: 10px 12px; background: #fff; border-radius: 8px; margin-top: 8px;
@@ -108,22 +117,28 @@
   .installment img { max-height: 40px; border-radius: 4px; cursor: pointer; border: 1px solid #ddd; }
   .tag { background: #e7f3ff; color: #0066cc; padding: 2px 8px; border-radius: 10px; font-size: 11px; white-space: nowrap; }
 
-  /* ---- INSTALLMENT FORM ---- */
   .ins-form { margin-top: 12px; padding: 12px; background: #f0f6ff; border-radius: 10px; }
   .ins-form b { font-size: 13px; color: #0066cc; display: block; margin-bottom: 8px; }
   .ins-form input { margin-bottom: 8px; }
   .ins-form button { margin-top: 4px; }
 
-  /* ---- MODAL ---- */
+  /* GUEST ITEM */
+  .guest-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 12px 14px; background: #fff; border-radius: 10px; margin-bottom: 8px;
+    border-left: 4px solid #28a745; font-size: 14px;
+  }
+  .guest-row .g-name { font-weight: 600; color: #333; flex: 1; word-break: break-word; }
+  .guest-row .g-amt { font-weight: 700; color: #28a745; white-space: nowrap; }
+
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 10px; }
   .modal img { max-width: 100%; max-height: 100%; border-radius: 8px; }
 
-  /* ---- UTILITIES ---- */
   .hidden { display: none !important; }
   .muted { color: #888; font-size: 13px; }
   .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  /* ---- REPORT (PDF) STYLES ---- */
+  /* REPORT STYLES */
   #reportArea { display: none; }
   .report-page { padding: 40px; font-family: 'Segoe UI', sans-serif; background: #fff; color: #222; }
   .report-header { text-align: center; border-bottom: 3px solid #b23a6b; padding-bottom: 20px; margin-bottom: 25px; }
@@ -136,10 +151,12 @@
   .report-summary .box { flex: 1; min-width: 150px; background: #faf5f8; border-radius: 10px; padding: 15px; text-align: center; border-top: 4px solid #b23a6b; }
   .report-summary .box.green { border-color: #28a745; background: #f2faf4; }
   .report-summary .box.red { border-color: #dc3545; background: #fdf3f3; }
+  .report-summary .box.blue { border-color: #0066cc; background: #f0f6ff; }
   .report-summary .box .lbl { font-size: 11px; text-transform: uppercase; color: #777; letter-spacing: .5px; }
   .report-summary .box .val { font-size: 20px; font-weight: 700; color: #b23a6b; margin-top: 5px; }
   .report-summary .box.green .val { color: #28a745; }
   .report-summary .box.red .val { color: #dc3545; }
+  .report-summary .box.blue .val { color: #0066cc; }
   .report-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 12px; }
   .report-table th { background: #b23a6b; color: #fff; padding: 10px; text-align: left; font-weight: 600; }
   .report-table td { padding: 9px 10px; border-bottom: 1px solid #eee; }
@@ -147,14 +164,23 @@
   .report-table .num { text-align: right; font-weight: 600; }
   .report-table .paid { color: #28a745; }
   .report-table .remain { color: #dc3545; }
+  .report-table.guest-table th { background: #28a745; }
   .report-item-block { margin-bottom: 30px; page-break-inside: avoid; }
   .report-item-title { font-size: 16px; font-weight: 700; color: #b23a6b; margin-bottom: 6px; }
   .report-item-note { font-size: 12px; color: #666; background: #fff8e1; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; border-left: 3px solid #ffc107; }
   .report-item-stats { display: flex; gap: 20px; font-size: 12px; margin-bottom: 10px; flex-wrap: wrap; }
   .report-item-stats b { color: #333; }
+  .report-profit-box {
+    padding: 20px; border-radius: 12px; margin: 25px 0; text-align: center;
+    border: 3px solid #28a745; background: #f2faf4;
+  }
+  .report-profit-box.loss { border-color: #dc3545; background: #fdf3f3; }
+  .report-profit-box .p-lbl { font-size: 12px; text-transform: uppercase; color: #666; letter-spacing: 1px; }
+  .report-profit-box .p-val { font-size: 32px; font-weight: 800; color: #28a745; margin-top: 8px; }
+  .report-profit-box.loss .p-val { color: #dc3545; }
+  .report-profit-box .p-detail { font-size: 13px; color: #555; margin-top: 10px; }
   .report-footer { text-align: center; font-size: 11px; color: #999; margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; }
 
-  /* ---- REPORT PREVIEW ON MOBILE ---- */
   #reportPreviewModal { padding: 10px !important; }
   #reportPreviewModal .preview-actions {
     display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap;
@@ -162,7 +188,6 @@
   }
   #reportPreviewModal .preview-actions button { width: auto; padding: 10px 16px; min-height: 44px; font-size: 14px; }
 
-  /* ---- RESPONSIVE BREAKPOINTS ---- */
   @media (min-width: 700px) {
     .summary-grid { grid-template-columns: repeat(4, 1fr); }
     .summary-box.big { grid-column: 1 / -1; }
@@ -173,12 +198,12 @@
     .installment .meta { flex-direction: row; align-items: center; }
     .topbar h1 { font-size: 22px; }
     .container { padding: 20px; }
+    .tabs { max-width: 400px; }
   }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR (visible after login) -->
 <div id="topbar" class="topbar hidden">
   <div class="topbar-row">
     <div>
@@ -196,7 +221,6 @@
 
 <div class="container">
 
-  <!-- LOGIN -->
   <div id="loginView" class="login-box card">
     <h1>💍 Wedding Budget</h1>
     <p class="sub">Login to continue</p>
@@ -212,45 +236,64 @@
     <p class="muted" style="margin-top:15px;text-align:center;">Default: admin/admin123 or user/user123</p>
   </div>
 
-  <!-- APP -->
   <div id="appView" class="hidden">
 
-    <!-- WEDDING NOTE -->
     <div class="wedding-note" id="weddingNoteBox">
       <b>📝 Wedding Note</b>
       <span class="note-text" id="weddingNoteText">No note yet.</span>
       <button class="secondary small" onclick="editWeddingNote()">Edit Note</button>
     </div>
 
-    <!-- SUMMARY -->
-    <div class="summary-grid" id="summaryGrid"></div>
-
-    <!-- ADD ITEM (admin only) -->
-    <div class="card" id="addItemCard">
-      <h3 style="margin-bottom:12px;color:#b23a6b;font-size:16px;">➕ Add Expense Item</h3>
-      <div class="row">
-        <input id="itemName" placeholder="Item name (e.g. Photographer)">
-        <input id="itemCategory" placeholder="Category (e.g. Photo)">
-        <input id="itemTotal" type="number" placeholder="Total amount (Rs)" min="0" step="0.01">
-      </div>
-      <div class="row" style="margin-top:10px;">
-        <input id="itemNote" placeholder="Note (optional)">
-      </div>
-      <button style="margin-top:12px;" onclick="addItem()">+ Add Item</button>
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" id="tabBudget" onclick="switchTab('budget')">💸 Budget</button>
+      <button class="tab" id="tabGuests" onclick="switchTab('guests')">💰 Guest Money</button>
     </div>
 
-    <!-- ITEMS LIST -->
-    <div id="itemsList"></div>
+    <!-- BUDGET TAB -->
+    <div id="budgetTab">
+      <div class="summary-grid" id="summaryGrid"></div>
+
+      <div class="card" id="addItemCard">
+        <h3 style="margin-bottom:12px;color:#b23a6b;font-size:16px;">➕ Add Expense Item</h3>
+        <div class="row">
+          <input id="itemName" placeholder="Item name (e.g. Photographer)">
+          <input id="itemCategory" placeholder="Category (e.g. Photo)">
+          <input id="itemTotal" type="number" placeholder="Total amount (Rs)" min="0" step="0.01">
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <input id="itemNote" placeholder="Note (optional)">
+        </div>
+        <button style="margin-top:12px;" onclick="addItem()">+ Add Item</button>
+      </div>
+
+      <div id="itemsList"></div>
+    </div>
+
+    <!-- GUEST TAB -->
+    <div id="guestsTab" class="hidden">
+      <div class="summary-grid" id="guestSummaryGrid"></div>
+
+      <div class="card" id="addGuestCard">
+        <h3 style="margin-bottom:12px;color:#28a745;font-size:16px;">➕ Add Guest Money</h3>
+        <div class="row">
+          <input id="guestName" placeholder="Guest name (e.g. Nimal Perera)">
+          <input id="guestAmount" type="number" placeholder="Amount (Rs)" min="0" step="0.01">
+        </div>
+        <button class="success" style="margin-top:12px;" onclick="addGuest()">+ Add Guest Money</button>
+      </div>
+
+      <div id="guestsList"></div>
+    </div>
+
   </div>
 
 </div>
 
-<!-- IMAGE MODAL -->
 <div id="imgModal" class="modal hidden" onclick="this.classList.add('hidden')">
   <img id="imgModalSrc" src="">
 </div>
 
-<!-- REPORT AREA (for PDF) -->
 <div id="reportArea"></div>
 
 <script>
@@ -264,19 +307,22 @@ let state = {
   users: { ...DEFAULT_USERS },
   weddingNote: '',
   items: [],
+  guests: [],       // { id, name, amount }
   currentUser: null,
-  openItems: {}   // track which items are expanded on mobile
+  openItems: {},
+  activeTab: 'budget'
 };
 
-/* ---------- STORAGE ---------- */
 function save() { localStorage.setItem('weddingBudget', JSON.stringify(state)); }
 function load() {
   const raw = localStorage.getItem('weddingBudget');
   if (raw) { try { state = JSON.parse(raw); } catch(e) { console.error(e); } }
   if (!state.users) state.users = { ...DEFAULT_USERS };
   if (!state.items) state.items = [];
+  if (!state.guests) state.guests = [];
   if (typeof state.weddingNote !== 'string') state.weddingNote = '';
   if (!state.openItems) state.openItems = {};
+  if (!state.activeTab) state.activeTab = 'budget';
 }
 
 /* ---------- AUTH ---------- */
@@ -286,7 +332,7 @@ function doLogin() {
   const r = document.getElementById('loginRole').value;
   const acc = state.users[u];
   if (!acc || acc.pass !== p || acc.role !== r) {
-    alert('Invalid credentials or role. Try admin/admin123 or user/user123');
+    alert('Invalid credentials or role.');
     return;
   }
   state.currentUser = { username: u, role: acc.role };
@@ -299,6 +345,16 @@ function doLogout() {
   document.getElementById('loginView').classList.remove('hidden');
 }
 
+/* ---------- TABS ---------- */
+function switchTab(t) {
+  state.activeTab = t; save();
+  document.getElementById('tabBudget').classList.toggle('active', t === 'budget');
+  document.getElementById('tabGuests').classList.toggle('active', t === 'guests');
+  document.getElementById('budgetTab').classList.toggle('hidden', t !== 'budget');
+  document.getElementById('guestsTab').classList.toggle('hidden', t !== 'guests');
+  render();
+}
+
 /* ---------- RENDER ---------- */
 function showApp() {
   document.getElementById('loginView').classList.add('hidden');
@@ -306,19 +362,19 @@ function showApp() {
   document.getElementById('appView').classList.remove('hidden');
   document.getElementById('roleBadge').textContent = state.currentUser.role.toUpperCase();
   document.getElementById('addItemCard').classList.toggle('hidden', state.currentUser.role !== 'admin');
-  render();
+  document.getElementById('addGuestCard').classList.toggle('hidden', state.currentUser.role !== 'admin');
+  switchTab(state.activeTab || 'budget');
 }
 
 function render() {
   renderWeddingNote();
-  renderSummary();
-  renderItems();
+  if (state.activeTab === 'budget') { renderSummary(); renderItems(); }
+  else { renderGuestSummary(); renderGuests(); }
 }
 
 function renderWeddingNote() {
   document.getElementById('weddingNoteText').textContent = state.weddingNote || 'No note yet.';
 }
-
 function editWeddingNote() {
   if (state.currentUser.role !== 'admin') return alert('Admin only');
   const n = prompt('Wedding note:', state.weddingNote);
@@ -326,13 +382,20 @@ function editWeddingNote() {
   state.weddingNote = n; save(); render();
 }
 
-function renderSummary() {
+function getTotals() {
   let total = 0, paid = 0;
   state.items.forEach(it => {
     total += Number(it.total) || 0;
     it.installments.forEach(ins => paid += Number(ins.amount) || 0);
   });
+  const received = state.guests.reduce((s, g) => s + (Number(g.amount)||0), 0);
   const remain = total - paid;
+  const profit = received - total;
+  return { total, paid, remain, received, profit };
+}
+
+function renderSummary() {
+  const { total, paid, remain } = getTotals();
   document.getElementById('summaryGrid').innerHTML = `
     <div class="summary-box big">
       <div class="label">Total Wedding Cost</div>
@@ -341,6 +404,22 @@ function renderSummary() {
     <div class="summary-box green"><div class="label">Total Paid</div><div class="value">Rs ${fmt(paid)}</div></div>
     <div class="summary-box red"><div class="label">Remaining</div><div class="value">Rs ${fmt(remain)}</div></div>
     <div class="summary-box"><div class="label">Items</div><div class="value">${state.items.length}</div></div>
+  `;
+}
+
+function renderGuestSummary() {
+  const { total, received, profit } = getTotals();
+  const profitClass = profit >= 0 ? 'profit' : 'loss';
+  const profitLabel = profit >= 0 ? 'Total Profit' : 'Total Loss';
+  const profitVal = Math.abs(profit);
+  document.getElementById('guestSummaryGrid').innerHTML = `
+    <div class="summary-box big ${profitClass}">
+      <div class="label">${profitLabel}</div>
+      <div class="value">Rs ${fmt(profitVal)}</div>
+    </div>
+    <div class="summary-box green"><div class="label">Money Received</div><div class="value">Rs ${fmt(received)}</div></div>
+    <div class="summary-box red"><div class="label">Wedding Cost</div><div class="value">Rs ${fmt(total)}</div></div>
+    <div class="summary-box blue"><div class="label">Guests</div><div class="value">${state.guests.length}</div></div>
   `;
 }
 
@@ -362,10 +441,7 @@ function renderItems() {
 
     const insRows = it.installments.length === 0
       ? `<p class="muted" style="margin-top:8px;font-size:12px;">No payments yet.</p>`
-      : it.installments
-          .slice()
-          .sort((a,b) => a.date.localeCompare(b.date))
-          .map(ins => `
+      : it.installments.slice().sort((a,b) => a.date.localeCompare(b.date)).map(ins => `
           <div class="installment">
             <div class="meta">
               <div class="meta-line">
@@ -390,20 +466,13 @@ function renderItems() {
           </div>
           ${isAdmin ? `<button class="danger small" onclick="delItem('${it.id}')">🗑️</button>` : ''}
         </div>
-
         <div class="stats">
           <div class="stat"><span class="muted">Total</span><b>Rs ${fmt(total)}</b></div>
           <div class="stat paid"><span class="muted">Paid</span><b>Rs ${fmt(paid)}</b></div>
           <div class="stat remain"><span class="muted">Remain</span><b>Rs ${fmt(remain)}</b></div>
         </div>
         <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
-
-        ${isMobile ? `
-          <button class="item-toggle" onclick="toggleItem('${it.id}')">
-            ${isOpen ? '▲ Hide payments' : '▼ Show payments (' + it.installments.length + ')'}
-          </button>
-        ` : ''}
-
+        ${isMobile ? `<button class="item-toggle" onclick="toggleItem('${it.id}')">${isOpen ? '▲ Hide payments' : '▼ Show payments (' + it.installments.length + ')'}</button>` : ''}
         <div class="${isOpen ? '' : 'hidden'}">
           <div style="margin-top:10px;">
             <b class="muted" style="font-size:12px;">Installments</b>
@@ -418,8 +487,7 @@ function renderItems() {
 
 function toggleItem(id) {
   state.openItems[id] = !state.openItems[id];
-  save();
-  renderItems();
+  save(); renderItems();
 }
 
 function renderInstallmentForm(itemId) {
@@ -432,6 +500,23 @@ function renderInstallmentForm(itemId) {
       <button class="small" onclick="addInstallment('${itemId}')">Add Payment</button>
     </div>
   `;
+}
+
+function renderGuests() {
+  const list = document.getElementById('guestsList');
+  if (state.guests.length === 0) {
+    list.innerHTML = `<div class="card" style="text-align:center;color:#888;">No guest money yet. Add above.</div>`;
+    return;
+  }
+  const isAdmin = state.currentUser.role === 'admin';
+  const sorted = state.guests.slice().sort((a,b) => (Number(b.amount)||0) - (Number(a.amount)||0));
+  list.innerHTML = sorted.map(g => `
+    <div class="guest-row">
+      <span class="g-name">${esc(g.name)}</span>
+      <span class="g-amt">Rs ${fmt(g.amount)}</span>
+      ${isAdmin ? `<button class="danger small" onclick="delGuest('${g.id}')">✕</button>` : ''}
+    </div>
+  `).join('');
 }
 
 /* ---------- ACTIONS ---------- */
@@ -448,7 +533,6 @@ function addItem() {
   document.getElementById('itemCategory').value = '';
   document.getElementById('itemTotal').value = '';
   document.getElementById('itemNote').value = '';
-  // scroll to new item
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 }
 
@@ -499,6 +583,24 @@ function delInstallment(itemId, insId) {
   save(); render();
 }
 
+function addGuest() {
+  if (state.currentUser.role !== 'admin') return alert('Admin only');
+  const name = document.getElementById('guestName').value.trim();
+  const amount = parseFloat(document.getElementById('guestAmount').value);
+  if (!name || isNaN(amount) || amount <= 0) return alert('Enter valid name and amount');
+  state.guests.push({ id: uid(), name, amount });
+  save(); render();
+  document.getElementById('guestName').value = '';
+  document.getElementById('guestAmount').value = '';
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function delGuest(id) {
+  if (!confirm('Delete this guest entry?')) return;
+  state.guests = state.guests.filter(x => x.id !== id);
+  save(); render();
+}
+
 /* ---------- HELPERS ---------- */
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function fmt(n) { return (Number(n)||0).toLocaleString('en-LK', {minimumFractionDigits:2, maximumFractionDigits:2}); }
@@ -515,7 +617,7 @@ function showImg(insId) {
 
 /* ---------- EXPORT / IMPORT ---------- */
 function exportData() {
-  const data = { users: state.users, weddingNote: state.weddingNote, items: state.items };
+  const data = { users: state.users, weddingNote: state.weddingNote, items: state.items, guests: state.guests };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -534,6 +636,7 @@ function importData() {
         const d = JSON.parse(ev.target.result);
         if (d.items) state.items = d.items;
         if (d.users) state.users = d.users;
+        if (d.guests) state.guests = d.guests;
         if (typeof d.weddingNote === 'string') state.weddingNote = d.weddingNote;
         save(); render();
         alert('Imported successfully!');
@@ -548,7 +651,7 @@ function importData() {
    REPORT GENERATION + PDF DOWNLOAD
    ============================================ */
 function generateReport() {
-  if (state.items.length === 0) return alert('No items yet. Add items first.');
+  if (state.items.length === 0 && state.guests.length === 0) return alert('No data yet.');
 
   let grandTotal = 0, grandPaid = 0;
   state.items.forEach(it => {
@@ -556,6 +659,8 @@ function generateReport() {
     it.installments.forEach(x => grandPaid += Number(x.amount) || 0);
   });
   const grandRemain = grandTotal - grandPaid;
+  const totalReceived = state.guests.reduce((s, g) => s + (Number(g.amount)||0), 0);
+  const profit = totalReceived - grandTotal;
 
   const today = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'long', year:'numeric' });
   const nowTime = new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
@@ -579,21 +684,16 @@ function generateReport() {
     const paid = it.installments.reduce((s, x) => s + (Number(x.amount)||0), 0);
     const total = Number(it.total) || 0;
     const remain = total - paid;
-
     const insRows = it.installments.length === 0
       ? `<tr><td colspan="4" style="text-align:center;color:#999;">No payments recorded</td></tr>`
-      : it.installments
-          .slice()
-          .sort((a,b) => a.date.localeCompare(b.date))
-          .map((ins, j) => `
-            <tr>
-              <td>${j+1}</td>
-              <td>${ins.date}</td>
-              <td class="num">Rs ${fmt(ins.amount)}</td>
-              <td>${ins.slip ? '✅ Slip attached' : '—'}</td>
-            </tr>
-          `).join('');
-
+      : it.installments.slice().sort((a,b) => a.date.localeCompare(b.date)).map((ins, j) => `
+          <tr>
+            <td>${j+1}</td>
+            <td>${ins.date}</td>
+            <td class="num">Rs ${fmt(ins.amount)}</td>
+            <td>${ins.slip ? '✅ Slip attached' : '—'}</td>
+          </tr>
+        `).join('');
     return `
       <div class="report-item-block">
         <div class="report-item-title">${i+1}. ${esc(it.name)} ${it.category ? `<span style="font-weight:400;font-size:12px;color:#b23a6b;">(${esc(it.category)})</span>` : ''}</div>
@@ -611,21 +711,47 @@ function generateReport() {
     `;
   }).join('');
 
+  // Guest table
+  const guestRows = state.guests.length === 0
+    ? `<tr><td colspan="3" style="text-align:center;color:#999;">No guest money recorded</td></tr>`
+    : state.guests.slice().sort((a,b) => (Number(b.amount)||0) - (Number(a.amount)||0))
+        .map((g, i) => `
+          <tr>
+            <td>${i+1}</td>
+            <td>${esc(g.name)}</td>
+            <td class="num" style="color:#28a745;">Rs ${fmt(g.amount)}</td>
+          </tr>
+        `).join('');
+
+  const profitClass = profit >= 0 ? '' : 'loss';
+  const profitLabel = profit >= 0 ? 'PROFIT' : 'LOSS';
+  const profitVal = Math.abs(profit);
+
   const html = `
     <div class="report-page">
       <div class="report-header">
         <h1>💍 Wedding Budget Report</h1>
-        <div class="sub">Complete Payment Summary</div>
+        <div class="sub">Complete Payment & Profit/Loss Summary</div>
         <div class="report-meta">Generated on ${today} at ${nowTime}</div>
       </div>
+
       ${state.weddingNote ? `<div class="report-note-box"><b>Wedding Note:</b> ${esc(state.weddingNote)}</div>` : ''}
+
       <div class="report-summary">
         <div class="box"><div class="lbl">Total Wedding Cost</div><div class="val">Rs ${fmt(grandTotal)}</div></div>
         <div class="box green"><div class="lbl">Total Paid</div><div class="val">Rs ${fmt(grandPaid)}</div></div>
         <div class="box red"><div class="lbl">Remaining</div><div class="val">Rs ${fmt(grandRemain)}</div></div>
-        <div class="box"><div class="lbl">Items</div><div class="val">${state.items.length}</div></div>
+        <div class="box blue"><div class="lbl">Money Received</div><div class="val">Rs ${fmt(totalReceived)}</div></div>
       </div>
-      <h2 style="font-size:16px;color:#b23a6b;margin-bottom:12px;">📊 Summary — All Items</h2>
+
+      <!-- PROFIT/LOSS BOX -->
+      <div class="report-profit-box ${profitClass}">
+        <div class="p-lbl">${profitLabel}</div>
+        <div class="p-val">Rs ${fmt(profitVal)}</div>
+        <div class="p-detail">Money Received (Rs ${fmt(totalReceived)}) − Wedding Cost (Rs ${fmt(grandTotal)})</div>
+      </div>
+
+      <h2 style="font-size:16px;color:#b23a6b;margin-bottom:12px;">📊 Expense Summary — All Items</h2>
       <table class="report-table">
         <thead><tr><th style="width:40px;">#</th><th>Item</th><th class="num" style="width:120px;">Total</th><th class="num" style="width:120px;">Paid</th><th class="num" style="width:120px;">Remaining</th></tr></thead>
         <tbody>
@@ -638,8 +764,22 @@ function generateReport() {
           </tr>
         </tbody>
       </table>
+
+      <h2 style="font-size:16px;color:#28a745;margin:25px 0 12px;">💰 Guest Money Received (${state.guests.length} guests)</h2>
+      <table class="report-table guest-table">
+        <thead><tr><th style="width:40px;">#</th><th>Guest Name</th><th class="num" style="width:150px;">Amount</th></tr></thead>
+        <tbody>
+          ${guestRows}
+          <tr style="background:#f2faf4;font-weight:700;">
+            <td colspan="2" style="text-align:right;">TOTAL RECEIVED</td>
+            <td class="num" style="color:#28a745;">Rs ${fmt(totalReceived)}</td>
+          </tr>
+        </tbody>
+      </table>
+
       <h2 style="font-size:16px;color:#b23a6b;margin:25px 0 12px;">📋 Detailed Payment History</h2>
       ${detailBlocks}
+
       <div class="report-footer">Wedding Budget Manager • Report by ${esc(state.currentUser.username)} • ${today}</div>
     </div>
   `;
@@ -660,9 +800,7 @@ function showReportPreview(html) {
         <button class="secondary" onclick="printReport()">🖨️ Print</button>
         <button class="danger" onclick="document.getElementById('reportPreviewModal').remove()">✕ Close</button>
       </div>
-      <div id="reportContent" style="background:#fff;border-radius:8px;overflow:hidden;">
-        ${html}
-      </div>
+      <div id="reportContent" style="background:#fff;border-radius:8px;overflow:hidden;">${html}</div>
     </div>
   `;
   document.body.appendChild(modal);
@@ -672,17 +810,16 @@ function downloadPDF() {
   const el = document.getElementById('reportContent');
   if (!el) return alert('Report not ready');
   if (typeof html2pdf === 'undefined') {
-    alert('PDF library not loaded (needs internet). Using Print → Save as PDF instead.');
-    printReport();
-    return;
+    alert('PDF library not loaded. Using Print → Save as PDF instead.');
+    printReport(); return;
   }
   const opt = {
-    margin:       [10, 10, 10, 10],
-    filename:     `wedding-budget-report-${new Date().toISOString().slice(0,10)}.pdf`,
-    image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    pagebreak:    { mode: ['css', 'legacy'], avoid: '.report-item-block' }
+    margin: [10, 10, 10, 10],
+    filename: `wedding-budget-report-${new Date().toISOString().slice(0,10)}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['css', 'legacy'], avoid: '.report-item-block' }
   };
   html2pdf().set(opt).from(el).save();
 }
@@ -705,20 +842,29 @@ function printReport() {
       .report-summary .box { flex: 1; min-width: 150px; background: #faf5f8; border-radius: 10px; padding: 15px; text-align: center; border-top: 4px solid #b23a6b; }
       .report-summary .box.green { border-color: #28a745; background: #f2faf4; }
       .report-summary .box.red { border-color: #dc3545; background: #fdf3f3; }
+      .report-summary .box.blue { border-color: #0066cc; background: #f0f6ff; }
       .report-summary .box .lbl { font-size: 11px; text-transform: uppercase; color: #777; }
       .report-summary .box .val { font-size: 20px; font-weight: 700; color: #b23a6b; margin-top: 5px; }
       .report-summary .box.green .val { color: #28a745; }
       .report-summary .box.red .val { color: #dc3545; }
+      .report-summary .box.blue .val { color: #0066cc; }
       .report-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 12px; }
       .report-table th { background: #b23a6b; color: #fff; padding: 10px; text-align: left; }
       .report-table td { padding: 9px 10px; border-bottom: 1px solid #eee; }
       .report-table tr:nth-child(even) td { background: #fafafa; }
       .report-table .num { text-align: right; font-weight: 600; }
       .report-table .paid { color: #28a745; } .report-table .remain { color: #dc3545; }
+      .report-table.guest-table th { background: #28a745; }
       .report-item-block { margin-bottom: 30px; page-break-inside: avoid; }
       .report-item-title { font-size: 16px; font-weight: 700; color: #b23a6b; margin-bottom: 6px; }
       .report-item-note { font-size: 12px; color: #666; background: #fff8e1; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; border-left: 3px solid #ffc107; }
       .report-item-stats { display: flex; gap: 20px; font-size: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+      .report-profit-box { padding: 20px; border-radius: 12px; margin: 25px 0; text-align: center; border: 3px solid #28a745; background: #f2faf4; }
+      .report-profit-box.loss { border-color: #dc3545; background: #fdf3f3; }
+      .report-profit-box .p-lbl { font-size: 12px; text-transform: uppercase; color: #666; letter-spacing: 1px; }
+      .report-profit-box .p-val { font-size: 32px; font-weight: 800; color: #28a745; margin-top: 8px; }
+      .report-profit-box.loss .p-val { color: #dc3545; }
+      .report-profit-box .p-detail { font-size: 13px; color: #555; margin-top: 10px; }
       .report-footer { text-align: center; font-size: 11px; color: #999; margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; }
     </style>
     </head><body>${el.innerHTML}</body></html>
